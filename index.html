@@ -271,6 +271,9 @@ dialog{max-height:calc(100dvh - 28px);overflow-y:auto;overscroll-behavior:contai
 #pan .lede{margin-top:8px}
 @media (min-width:1020px){.pangrid{display:grid;grid-template-columns:minmax(0,620px) minmax(0,1fr);gap:28px;align-items:start}.pangrid .board{width:100%;left:0;transform:none}.side .rowlab:first-child{margin-top:22px}}
 @media (max-width:560px){.slip{grid-template-columns:64px 1fr;padding:14px}.slip img,.slip .sil{width:64px;height:64px}.nd text{font-size:27px;stroke-width:7px}.pl .nm{font-size:34px}.pl .dy{font-size:15px}}
+/* 이름이 붙는 법 */
+.rules.ho .ex{display:block;margin-top:8px;padding:8px 10px;background:rgba(180,58,43,.08);border-left:2px solid var(--seal);font:500 12.5px/1.5 var(--ui);color:var(--ink2)}
+.rules.ho .ex b{display:block;font:700 16px var(--disp);color:var(--ink)}.rules.ho .ex em{font:400 14px var(--han);font-style:normal;color:var(--seal)}
 /* 6. 서찰 */
 #seochal{--bg:url(img/pavilion.webp);--shade:linear-gradient(rgba(13,17,23,.3),rgba(13,17,23,.88) 60%)}
 .envwrap{margin:30px 0 0;max-width:560px}
@@ -400,6 +403,12 @@ footer{position:relative;z-index:1;padding:26px 0 40px;text-align:center;font:40
   <div class="say rv"><img src="img/jang.webp" alt=""><div class="paper"><b>무공의 여덟 계단</b>
    <p>순서는 뒤집히지 않네. 한 계단에 큰 고비가 하나씩이지.</p>
    <div class="steps" id="steps"></div><div class="rail" id="rail" aria-hidden="true"><i></i></div></div></div>
+  <div class="say rv"><img src="img/jang.webp" alt=""><div class="paper"><b>이름이 붙는 법</b>
+   <p>계단만 오르는 게 아닐세. 오르는 동안 이름이 둘 생기지.</p>
+   <div class="rules ho">
+    <div><i>號</i><strong>별호</strong><p>이름날 일을 하면 그날로 강호가 별호를 붙이네. 쥔 병기나 버릇에서 따고, 이름이 커질수록 땅과 문파를 얹지. 마음에 안 들면 고치거나 버려도 되네.</p><span class="ex"><b>선족초부 <em>跣足樵夫</em></b>맨발로 외줄에 오른 나무꾼이 얻은 이름</span></div>
+    <div><i>招</i><strong>함께 짓는 초식</strong><p>큰 싸움 뒤에 아가씨가 묻거든 본 대로 답하게. 그 대답에서 초식 이름이 나네. 청운의 하권은 비어 있고, 채우는 건 자네와 아가씨일세.</p><span class="ex"><b>회운 <em>回雲</em> · 낙우 <em>落雨</em> · 인풍 <em>引風</em></b>먼저 온 문도가 채운 세 줄</span></div>
+   </div></div></div>
   <div class="say rv"><img src="img/jang.webp" alt=""><div class="paper"><b>산 아래의 사정</b>
    <div class="factions">
     <div style="grid-column:1/-1"><b>청운장</b>청운산 중턱에 앉은 청운문의 집일세. 구름을 닮은 검으로 이름을 얻었고, 한창땐 연무장에 기합이 끊이지 않았지. 지금은 빈방이 줄지어 있고 마당엔 잡초가 자라네. 그래도 처마의 조각은 여전히 당당하고, 새벽마다 마당 쓰는 빗자루 소리가 나지. 무너진 집이 아니라, 사람을 기다리는 집일세.</div>
