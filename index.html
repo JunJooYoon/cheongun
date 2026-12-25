@@ -184,6 +184,93 @@ dialog{max-height:calc(100dvh - 28px);overflow-y:auto;overscroll-behavior:contai
 .stnote{margin-top:12px;font-size:13px;color:var(--ink2)}
 @media (max-width:820px){.tl{grid-template-columns:1fr;border-top:0;border-left:2px solid var(--ink);margin-left:5px}.tl div{padding:0 0 16px 18px}.tl div:last-child{padding-bottom:2px}.tl div::before{top:5px;left:-6px}.jo{grid-template-columns:1fr}}
 
+/* 당채연의 판 */
+#pan{margin-top:34px;display:none;scroll-margin-top:84px}#mapbox{scroll-margin-top:84px}
+#pan.on{display:block;animation:rise .9s cubic-bezier(.2,.7,.2,1)}
+@keyframes rise{from{opacity:0;transform:translateY(40px)}}
+.pan-title{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+.pan-title h3{font:900 clamp(26px,5vw,38px)/1.2 var(--disp);margin:0;color:#fff;text-shadow:0 2px 16px rgba(0,0,0,.7)}
+.pan-title span{font:400 20px var(--han);color:var(--gold);letter-spacing:.3em}
+.board{position:relative;width:min(720px,100vw - 8px);margin:18px 0 0;left:50%;transform:translateX(-50%)}
+.board svg{display:block;width:100%;height:auto;filter:drop-shadow(0 24px 50px rgba(0,0,0,.65));touch-action:manipulation}
+#pan.on .disc{animation:spinin 1.4s cubic-bezier(.2,.7,.2,1) both;transform-origin:500px 500px}
+@keyframes spinin{from{opacity:0;transform:rotate(-50deg) scale(.6)}}
+.rim{transform-origin:500px 500px;animation:turn 240s linear infinite}
+@keyframes turn{to{transform:rotate(360deg)}}
+.nd{cursor:pointer;transition:opacity .35s}
+.nd circle.ring{transition:stroke-width .2s,r .2s}
+.nd text{font:700 21px var(--disp);fill:var(--ink);paint-order:stroke;stroke:var(--paper);stroke-width:5px;stroke-linejoin:round;opacity:0;transition:opacity .3s;pointer-events:none}
+.nd.lab text,.nd.sel text{opacity:1}
+.nd.dim{opacity:.16}
+.nd.sel circle.ring{stroke-width:7}
+#pan.on .nd.sel .nin,#pan.done .nd .nin{animation:none}
+#pan.on .nd .nin{animation:pop .5s cubic-bezier(.3,1.5,.5,1) both;animation-delay:calc(.7s + var(--i)*28ms);transform-box:fill-box;transform-origin:center}
+@keyframes pop{from{opacity:0;transform:scale(.2)}}
+.tie{fill:none;stroke:var(--ink);stroke-width:1.6;opacity:.13;transition:opacity .35s,stroke-width .3s}
+.tie.s{stroke:var(--seal);stroke-dasharray:5 7}
+.tie.hi{opacity:.85;stroke-width:3.2}
+.tie.off{opacity:.03}
+.band{fill:transparent;transition:fill .3s}
+.band.hi{fill:rgba(180,58,43,.13)}
+.rowlab{font:700 11px var(--ui);letter-spacing:.2em;color:#9fb0bb;margin:18px 0 6px}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chips button{font:500 13px var(--ui);padding:6px 11px;border:1px solid rgba(239,229,207,.3);color:#e6dcc5;border-radius:2px;display:flex;gap:6px;align-items:center}
+.chips button b{font:400 15px var(--han);color:var(--gold)}
+.chips button i{width:9px;height:9px;border-radius:50%;display:inline-block}
+.chips button[aria-pressed=true]{background:var(--paper);color:var(--ink);border-color:var(--paper)}
+.chips button[aria-pressed=true] b{color:var(--seal)}
+.slip{margin-top:16px;padding:18px 20px;display:grid;grid-template-columns:84px 1fr;gap:16px;align-items:start;min-height:120px}
+.slip img,.slip .sil{width:84px;height:84px;border-radius:50%;object-fit:cover;object-position:50% 18%;border:3px solid var(--gc,#888)}
+.slip .sil{display:grid;place-items:center;background:#2a241d;color:var(--seal);font:400 34px var(--han)}
+.slip h4{font:700 22px var(--disp);margin:0}
+.slip h4 small{font:500 12px var(--ui);color:var(--ink2);margin-left:8px;letter-spacing:.04em}
+.slip .rk{display:inline-block;font:700 12px var(--ui);background:var(--ink);color:var(--paper);padding:2px 8px;margin:4px 6px 4px 0;letter-spacing:.08em}
+.slip .rk.un{background:var(--seal)}
+.slip p{font-size:14.5px;line-height:1.7;color:var(--ink2)}
+.slip ul{list-style:none;margin:10px 0 0;padding:0;grid-column:1/-1;border-top:1px solid rgba(33,28,23,.18)}
+.slip li{padding:7px 0;border-bottom:1px solid rgba(33,28,23,.12);font-size:14px;line-height:1.6;display:flex;gap:8px;flex-wrap:wrap;align-items:baseline}
+.slip li button{font:700 15px var(--disp);color:var(--ink);border-bottom:1px solid var(--seal)}
+.slip li em{font:500 12px var(--ui);color:var(--blue);font-style:normal}
+.slip li.s span{color:var(--seal);font:400 14px var(--han)}
+.slip .phint{grid-column:1/-1;font:700 17px/1.6 var(--disp);color:var(--ink2)}
+.names{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px 14px}
+.names button{font:700 16px var(--disp);color:var(--ink);border-bottom:1px solid var(--seal)}
+/* 지도 */
+#mapbox{display:none;margin-top:26px}
+#mapbox.on{display:block}
+.mapframe{position:relative;width:min(640px,100vw - 12px);margin:0;left:50%;transform:translateX(-50%)}
+#mapbox.on .mapframe{animation:unfold 1.5s cubic-bezier(.3,.7,.2,1) both}
+@keyframes unfold{0%{clip-path:inset(0 50% 0 50%);opacity:.2;filter:brightness(.5)}45%{clip-path:inset(42% 0 42% 0);opacity:1}100%{clip-path:inset(0);filter:none}}
+#map{display:block;width:100%;height:auto;filter:drop-shadow(0 26px 50px rgba(0,0,0,.7));touch-action:manipulation}
+.pl{cursor:pointer;outline:none}.pl:focus,.pl:focus-visible,.nd:focus,.nd:focus-visible,#map:focus,#pansvg:focus{outline:none}.pl .fog,.pl .lab{pointer-events:none}
+.pl .fog{transition:opacity 1.6s ease,transform 1.8s ease;transform-box:fill-box;transform-origin:center}
+.pl.open .fog{opacity:0;transform:scale(1.5)}
+.pl .sl{transition:opacity .5s,transform .5s;transform-box:fill-box;transform-origin:center;animation:throb 2.8s ease-in-out infinite}
+@keyframes throb{50%{transform:scale(1.12)}}
+.pl.open .sl{opacity:0;transform:scale(2.2);animation:none}
+.pl .lab{opacity:0;transition:opacity 1.1s .5s}
+.pl.open .lab{opacity:1}
+.pl .nm{font:400 30px var(--brush);fill:#1c1611;paint-order:stroke;stroke:rgba(239,229,207,.85);stroke-width:5px;stroke-linejoin:round}
+.pl .dy{font:500 12.5px var(--ui);fill:#6b3a2c;letter-spacing:.04em;paint-order:stroke;stroke:rgba(239,229,207,.8);stroke-width:4px}
+.route{fill:none;stroke:#7b2f22;stroke-width:2.2;stroke-dasharray:7 7;stroke-linecap:round;opacity:0;transition:opacity 1.2s .3s}
+.route.on{opacity:.8}
+.pl.cur .dot{stroke:var(--seal);stroke-width:4}
+.mapslip{width:min(640px,100% - 0px);margin:14px auto 0;padding:16px 20px;min-height:96px}
+.mapslip b{font:700 22px/1.3 var(--disp);display:block}
+.mapslip small{font:700 12px var(--ui);color:var(--seal);letter-spacing:.1em}
+.mapslip p{font-size:15px;color:var(--ink2);line-height:1.7;margin-top:4px}
+.count{font:500 12px var(--ui);letter-spacing:.2em;color:#b9c6ce;text-align:center;margin-top:14px}
+.count b{color:var(--gold);font:400 20px var(--han);margin:0 4px}
+.torn{margin:34px auto 0;max-width:30em;text-align:center;font:400 clamp(26px,5.4vw,34px)/1.4 var(--brush);color:#fff;text-shadow:0 2px 14px rgba(0,0,0,.8);opacity:0;transition:opacity 1.6s}
+.torn.on{opacity:1}
+.torn small{display:block;font:500 12px var(--ui);letter-spacing:.2em;color:var(--sky);margin-top:10px}
+
+.dang{margin-top:14px;max-width:640px}.dang .say img{border-color:#b48ad0}.dang .paper{background:#e7dcc0}
+.slip .more{font:700 13px var(--ui);color:var(--seal);border-bottom:1px solid var(--seal);margin-top:6px;display:inline-block}
+.mapfold{margin-top:26px;max-width:640px}
+#pan .lede{margin-top:8px}
+@media (min-width:1020px){.pangrid{display:grid;grid-template-columns:minmax(0,620px) minmax(0,1fr);gap:28px;align-items:start}.pangrid .board{width:100%;left:0;transform:none}.side .rowlab:first-child{margin-top:22px}}
+@media (max-width:560px){.slip{grid-template-columns:64px 1fr;padding:14px}.slip img,.slip .sil{width:64px;height:64px}.nd text{font-size:27px;stroke-width:7px}.pl .nm{font-size:34px}.pl .dy{font-size:15px}}
 /* 6. 서찰 */
 #seochal{--bg:url(img/pavilion.webp);--shade:linear-gradient(rgba(13,17,23,.3),rgba(13,17,23,.88) 60%)}
 .envwrap{margin:30px 0 0;max-width:560px}
@@ -223,7 +310,8 @@ dialog{max-height:calc(100dvh - 28px);overflow-y:auto;overscroll-behavior:contai
 .last{font:400 44px/1.2 var(--brush);color:#fff;margin:6px 0 22px;text-shadow:0 2px 14px rgba(0,0,0,.6)}
 /* 쪽 넘김: 한 번에 한 장면만 선다. 그림은 화면에 붙박이고 글이 그 위를 지난다 */
 .scene{display:none}.scene.on{display:flex}
-.scene::before,.scene::after{position:fixed}
+/* 주소창이 접히고 펴질 때 그림이 덜컥 커지지 않게, 높이를 가장 큰 화면 높이에 못박는다 */
+.scene::before,.scene::after{position:fixed;inset:auto;top:0;left:0;width:100%;height:100vh;height:100lvh}
 .scene.on::before{animation:bgin 2.4s cubic-bezier(.2,.6,.2,1) backwards}
 @keyframes bgin{from{transform:scale(1.1)}to{transform:none}}
 #pungmun{--shade:linear-gradient(rgba(13,17,23,.44),rgba(13,17,23,.62))}
@@ -336,6 +424,16 @@ footer{position:relative;z-index:1;padding:26px 0 40px;text-align:center;font:40
  <div class="cards" id="cards"></div>
  <button type="button" class="next arin rv" data-go="myeongbu" data-sfx="steps"><div class="say"><img src="img/arin.webp" alt="아린"><div class="paper"><b>아린</b>
   <p class="big">어? 소협, 서하 언니가 불러요! 급하대요!</p><span class="cue">아린을 따라 청운장으로 올라간다</span></div></div></button>
+ <button type="button" class="next dang rv" id="callDang"><div class="say"><img src="img/dangchaeyeon.webp" alt="당채연"><div class="paper"><b>당채연</b>
+  <p class="big">어머, 손님. 그러지 말고 이야기 좀 더 듣고 가요. 급할 거 없잖아?</p><span class="cue">당채연이 깔아 둔 판을 구경한다</span></div></div></button>
+ <div id="pan">
+  <div class="pan-title"><h3>당채연의 판</h3><span>江湖一覽</span></div>
+  <p class="lede">가운데로 갈수록 높은 경지, 가장자리는 세력이에요. 사람을 짚으면 줄이 보이고요. 구경은 덤이에요.</p>
+  <div class="pangrid"><div class="board"><svg id="pansvg" viewBox="0 0 1000 1000" role="img" aria-label="경지와 세력으로 늘어놓은 서른세 인물의 판"></svg></div>
+  <div class="side"><p class="rowlab">경지로 보기</p><div class="chips" id="rkchips"></div>
+  <p class="rowlab">세력으로 보기</p><div class="chips" id="gchips"></div>
+  <div class="slip paper" id="slip"><p class="phint">아무나 짚어 봐요. 누구랑 얽혔는지는 내가 일러 줄게.</p></div></div></div>
+ </div>
 </div></section>
 
 <section class="scene" id="myeongbu"><div class="wrap">
@@ -407,13 +505,12 @@ footer{position:relative;z-index:1;padding:26px 0 40px;text-align:center;font:40
   <div><b>冬</b><strong>겨울</strong><p class="veil">미사추강파 모두 산니치마가 수마눈 산디도 길미 밤노산모 문모리 라자노비산 하조도 보검 디차 로파검고.</p></div>
  </div>
  <p class="lede rv" style="margin-top:26px">이야기는 폐회 날에 끝나지 않는다. 강호는 하양성 바깥으로 이어지고, 당신이 가거나 일이 그리로 흐르면 그때 열린다.</p>
- <div class="far rv">
-  <div><b>천중성 · 본맹</b><small>북으로 닷새</small><p>무림맹의 본맹과 장로원이 있는 중원의 한가운데.</p></div>
-  <div><b>화산</b><small>서북으로 열흘</small><p>매화가 사철 피는 깎아지른 산. 아랫마을은 스무 해 전에 불탔다가 다시 재건됐다.</p></div>
-  <div><b>북진 나루</b><small>강을 따라 사흘</small><p>북으로 가는 뱃길이 끝나는 곳. 늙은 사공들이 무언가를 기억한다.</p></div>
-  <div><b>안문관과 설원</b><small>북으로 스무 날</small><p>중원의 끝 관문. 그 밖은 길잡이 없이는 길을 잃는 눈벌판.</p></div>
-  <div><b>북해빙궁</b><small>북으로 한 달</small><p>얼어붙은 바다 위 섬에 선 얼음 궁.</p></div>
-  <div><b>십만대산 · 천마궁</b><small>서쪽으로 두 달</small><p>천마신교의 본산. 살아 돌아온 중원 사람이 드물다.</p></div>
+ <button type="button" class="next mapfold rv" id="unfold"><div class="paper" style="padding:16px 20px"><p class="big">봉투가 두툼하다. 서찰 말고도, 여러 번 접힌 종이가 한 장 더 들어 있다.</p><span class="cue">접힌 종이를 펴 본다</span></div></button>
+ <div id="mapbox">
+  <div class="mapframe"><svg id="map" viewBox="0 0 600 900" role="img" aria-label="하양성 바깥의 땅을 그린 낡은 지도. 먼 곳은 먹에 가려 있다"></svg></div>
+  <div class="mapslip paper" id="mapslip"><small>하양성에서 말을 달렸을 때</small><b>먹에 가린 곳을 짚어 본다</b><p>누군가 일부러 먹을 흘려 가려 둔 지도다. 붉은 봉인을 누르면 그 자리의 먹이 걷힌다.</p></div>
+  <p class="count">아홉 곳 가운데<b id="cnt">零</b>곳을 열었다</p>
+  <p class="torn" id="torn">지도는 서쪽 귀퉁이에서 찢겨 있다.<br>나머지 반은 명패를 지킨 자가 받는다.<small>대회가 열리는 하양성은 겨우 이 지도의 손톱만 한 자리만 차지한다</small></p>
  </div>
  <button type="button" class="onward rv" data-go="ipmun" data-fade="1" data-ink="1" data-sfx="drum">다시, 대문으로</button>
 </div></section>
@@ -531,6 +628,206 @@ const links=[...document.querySelectorAll('.menu a')];let mode='petal',cur='mun'
 const IDS=['mun','juk','pungmun','myeongbu','gongmun','seochal','ipmun'];
 const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const wait=ms=>new Promise(r=>setTimeout(r,still?0:ms));
+(()=>{
+/* ───────── 당채연의 판 ───────── */
+const NS='http://www.w3.org/2000/svg',S=(t,a,p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(p)p.append(e);return e};
+let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647,jit=n=>(rnd()-.5)*2*n;
+const PP=D.people.map(p=>({...p,rank:typeof p.rank==='string'?p.rank:null})),TT=D.ties,G=Object.fromEntries(D.groups.map(g=>[g.id,g])),P2=Object.fromEntries(PP.map(p=>[p.id,p]));
+// 가운데부터: 생사경(빈자리), 현경, 화경, 초절정, 절정, 일류, 이류, 삼류, 그 밖
+const BANDS=[['생사경','生死',0,46],['현경','玄',46,112],['화경','化',112,186],['초절정','超',186,242],['절정','絶',242,312],['일류','一',312,366],['이류','二',366,410],['삼류','三',410,452],['그 밖','外',452,492]];
+const bandOf=p=>{const r=p.rank;if(!r)return 8;if(r.includes('현경'))return 1;if(r.includes('화경'))return 2;if(r.includes('초절정'))return 3;if(r.includes('절정')&&!r.startsWith('일류'))return 4;if(r.startsWith('일류'))return 5;if(r.startsWith('이류'))return 6;if(r.startsWith('삼류'))return 7;return 8};
+const svg=$('#pansvg');
+svg.innerHTML=`<defs>
+<radialGradient id="pg" cx="50%" cy="46%" r="60%"><stop offset="0" stop-color="#f6ecd4"/><stop offset=".72" stop-color="#e6d6b0"/><stop offset="1" stop-color="#c8b184"/></radialGradient>
+<radialGradient id="core" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#1c1611" stop-opacity=".92"/><stop offset=".7" stop-color="#1c1611" stop-opacity=".55"/><stop offset="1" stop-color="#1c1611" stop-opacity="0"/></radialGradient>
+<filter id="rough" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="5"/></filter>
+<filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="9"/><feColorMatrix values="0 0 0 0 .35  0 0 0 0 .25  0 0 0 0 .12  0 0 0 .5 -.18"/><feComposite in2="SourceGraphic" operator="in"/></filter>
+<clipPath id="cp"><circle r="1" cx="0" cy="0"/></clipPath>
+</defs>
+<g class="disc">
+ <circle cx="500" cy="500" r="497" fill="#2a1f14"/><circle cx="500" cy="500" r="492" fill="url(#pg)"/>
+ <circle cx="500" cy="500" r="492" filter="url(#grain)" opacity=".9"/>
+ <g id="bands"></g><g id="rings" filter="url(#rough)" fill="none" stroke="#211c17"></g>
+ <g class="rim" id="rim"></g><g id="sect"></g><g id="spoke"></g>
+ <circle cx="500" cy="500" r="60" fill="url(#core)"/>
+ <text x="500" y="497" text-anchor="middle" font-family="Yuji Boku,serif" font-size="27" fill="#efe5cf" opacity=".9">生死</text>
+ <text x="500" y="519" text-anchor="middle" font-family="Noto Sans KR,sans-serif" font-size="11" fill="#d6b46c" letter-spacing="1">전해 오는 말뿐</text>
+ <g id="ties"></g><g id="nodes"></g>
+</g>`;
+const C=500,pol=(r,a)=>[C+r*Math.sin(a),C-r*Math.cos(a)];
+BANDS.forEach(([n,h,r0,r1],i)=>{
+  if(i){S('circle',{cx:C,cy:C,r:(r0+r1)/2,'stroke-width':r1-r0,stroke:'transparent',fill:'none',class:'band','data-b':i,style:'stroke:transparent'},$('#bands'))}
+  S('circle',{cx:C,cy:C,r:r1,'stroke-width':i==8?5:(i%2?1.6:1.1),opacity:i==8?.9:.55},$('#rings'));
+  if(i){const y=C-(r0+r1)/2;const t=S('text',{x:C,y:y+9,'text-anchor':'middle','font-family':'Yuji Boku,serif','font-size':i<3?30:24,fill:'#b43a2b',opacity:.85,'paint-order':'stroke',stroke:'#efe5cf','stroke-width':6},$('#spoke'));t.textContent=h}
+});
+// 바깥 테의 눈금 (천천히 돈다)
+for(let i=0;i<120;i++){const a=i/120*Math.PI*2,[x1,y1]=pol(492,a),[x2,y2]=pol(i%5?484:474,a);S('line',{x1,y1,x2,y2,stroke:'#211c17','stroke-width':i%5?1:2,opacity:.55},$('#rim'))}
+// 세력 부채꼴: 강호의 꼭대기는 가운데 고리를 한 바퀴 두르고, 나머지 여덟이 테를 나눈다
+const order=['cheongun','village','geum','jeokha','alley','maeng','rival','etc'];
+const outer=PP.filter(p=>p.g!=='peak'),tot=outer.length;const GAP=.24;let a0=GAP/2;const sec={};
+order.forEach(g=>{const n=outer.filter(p=>p.g===g).length,span=n/tot*(Math.PI*2-GAP);sec[g]=[a0,span];
+  const [x1,y1]=pol(452,a0),[x2,y2]=pol(492,a0);S('line',{x1,y1,x2,y2,stroke:'#211c17','stroke-width':2.2,opacity:.7},$('#sect'));
+  const [x3,y3]=pol(120,a0),[x4,y4]=pol(452,a0);S('line',{x1:x3,y1:y3,x2:x4,y2:y4,stroke:'#211c17','stroke-width':.8,opacity:.16,'stroke-dasharray':'2 9'},$('#sect'));
+  // 테 글씨: 아래쪽 반은 뒤집어 읽히게
+  const mid=a0+span/2,flipT=Math.cos(mid)<0,rr=flipT?480:464,s=flipT?a0+span:a0,e=flipT?a0:a0+span,[sx,sy]=pol(rr,s),[ex,ey]=pol(rr,e);
+  S('path',{id:'arc-'+g,d:`M${sx} ${sy}A${rr} ${rr} 0 0 ${flipT?0:1} ${ex} ${ey}`,fill:'none'},$('#sect'));
+  const t=S('text',{'font-family':'Hahmlet,serif','font-weight':700,'font-size':19,fill:'#211c17','letter-spacing':2},$('#sect'));const tp=S('textPath',{href:'#arc-'+g,startOffset:'50%','text-anchor':'middle'},t);tp.textContent=G[g].name.split('과 ')[0];
+  S('path',{d:`M${pol(456,a0+.012)}A456 456 0 0 1 ${pol(456,a0+span-.012)}`,fill:'none',stroke:G[g].col,'stroke-width':5,opacity:.9},$('#sect'));
+  a0+=span});
+// 자리 잡기
+const pos={};
+order.forEach(g=>{const L=outer.filter(p=>p.g===g),[s,span]=sec[g];L.forEach((p,i)=>{const b=bandOf(p),[, ,r0,r1]=BANDS[b];pos[p.id]={a:s+(i+.5)/L.length*span,r:(r0+r1)/2,b}})});
+const peakP=PP.filter(p=>p.g==='peak'),byB={};peakP.forEach(p=>(byB[bandOf(p)]??=[]).push(p));
+for(const b in byB){const L=byB[b],[, ,r0,r1]=BANDS[b];L.forEach((p,i)=>{pos[p.id]={a:(b==1?0.9:(i+.5)/L.length*Math.PI*2+(b==3?2.2:1.0)),r:(r0+r1)/2,b:+b}})}
+// 초절정 고리에 선 바깥 사람(야월)과 꼭대기 사람(흑노야)이 겹치지 않게 살핀다
+PP.forEach(p=>{const q=pos[p.id];[q.x,q.y]=pol(q.r,q.a)});
+// 줄
+const tieEls=TT.map(t=>{const A=pos[t.a],B=pos[t.b],mx=(A.x+B.x)/2,my=(A.y+B.y)/2,k=.42,cx=mx+(C-mx)*k,cy=my+(C-my)*k;
+  const e=S('path',{d:`M${A.x} ${A.y}Q${cx} ${cy} ${B.x} ${B.y}`,class:'tie'+(t.s?' s':'')},$('#ties'));return{t,e}});
+// 사람
+const NR=25,nodeEls={};
+PP.forEach((p,i)=>{const q=pos[p.id],g0=S('g',{class:'nd',transform:`translate(${q.x} ${q.y})`,style:`--i:${i}`,'data-id':p.id,tabindex:0,role:'button','aria-label':p.name},$('#nodes')),g=S('g',{class:'nin'},g0);
+  S('circle',{r:NR+1,fill:'#1c1611'},g);
+  if(p.iv){const t=S('text',{y:9,'text-anchor':'middle',style:'font:400 24px "Yuji Boku",serif;fill:#b43a2b;stroke:none;opacity:1'},g);t.textContent='封'}
+  else S('image',{href:`img/${p.id}.webp`,x:-NR,y:-NR,width:NR*2,height:NR*2,preserveAspectRatio:'xMidYMin slice','clip-path':'circle(50%)',style:'clip-path:circle(50%)'},g);
+  S('circle',{r:NR,fill:'none',stroke:G[p.g].col,'stroke-width':4,class:'ring'},g);
+  if(!p.rank&&!p.iv){S('circle',{cx:NR*.75,cy:-NR*.75,r:9,fill:'#b43a2b'},g);const t=S('text',{x:NR*.75,y:-NR*.75+5,'text-anchor':'middle',style:'font:400 12px "Yuji Boku",serif;fill:#efe5cf;stroke:none;opacity:1'},g);t.textContent='封'}
+  const left=q.x>C,t=S('text',{x:left?-(NR+7):NR+7,y:7,'text-anchor':left?'end':'start'},g);t.textContent=p.name;
+  nodeEls[p.id]=g0});
+// 손가락이 굵어도 가장 가까운 사람이 짚이게
+svg.addEventListener('click',ev=>{const r=svg.getBoundingClientRect(),k=1000/r.width,x=(ev.clientX-r.left)*k,y=(ev.clientY-r.top)*k;let best=null,bd=1e9;PP.forEach(p=>{const q=pos[p.id],d=Math.hypot(q.x-x,q.y-y);if(d<bd){bd=d;best=p}});if(bd<58)pick(best.id);else clearSel()});
+svg.addEventListener('keydown',ev=>{if(ev.key==='Enter'&&ev.target.dataset.id)pick(ev.target.dataset.id)});
+const slip=$('#slip');
+function reset(){for(const id in nodeEls)nodeEls[id].classList.remove('dim','sel','lab');tieEls.forEach(({e})=>e.classList.remove('hi','off'));document.querySelectorAll('.band').forEach(b=>b.classList.remove('hi'));document.querySelectorAll('.chips button').forEach(b=>b.setAttribute('aria-pressed',false))}
+function clearSel(){reset();slip.innerHTML='<p class="phint">아무나 짚어 봐요. 누구랑 얽혔는지는 내가 일러 줄게.</p>'}
+function pick(id){reset();const p=P2[id],mine=tieEls.filter(({t})=>t.a===id||t.b===id),near=new Set([id]);mine.forEach(({t})=>near.add(t.a===id?t.b:t.a));
+  for(const k in nodeEls){nodeEls[k].classList.toggle('dim',!near.has(k));nodeEls[k].classList.toggle('lab',near.has(k)&&k!==id)}nodeEls[id].classList.add('sel');$('#nodes').append(nodeEls[id]);
+  tieEls.forEach(({t,e})=>{const m=t.a===id||t.b===id;e.classList.toggle('hi',m);e.classList.toggle('off',!m)});
+  const rk=p.rank?`<span class="rk">${p.rank}</span>`:`<span class="rk un">경지 封</span>`;
+  slip.style.setProperty('--gc',G[p.g].col);
+  slip.innerHTML=(p.iv?'<div class="sil">封</div>':`<img src="img/${p.id}.webp" alt="">`)+`<div><h4>${p.name}<small>${p.tag||''} · ${G[p.g].name}</small></h4>${rk}<span style="font:500 13px var(--ui);color:var(--ink2)">${p.role}</span><p>${esc(p.one||'')}</p><button type="button" class="more" data-open="1">방울의 풍문 쪽지를 펴 본다</button></div><ul>`+
+   mine.map(({t})=>{const o=P2[t.a===id?t.b:t.a];return t.s?`<li class="s"><button data-id="${o.id}">${o.name}</button><span>封 이 줄은 값을 더 치러야 해요</span></li>`:`<li><button data-id="${o.id}">${o.name}</button><em>${t.k}</em>${t.t}</li>`}).join('')+'</ul>';
+  slip.querySelectorAll('button[data-id]').forEach(b=>b.onclick=()=>pick(b.dataset.id));slip.querySelector('[data-open]').onclick=()=>open(P[id]);sfx('flip')}
+function group(test,title,sub,bi){reset();const L=PP.filter(test);for(const k in nodeEls){const on=L.some(p=>p.id===k);nodeEls[k].classList.toggle('dim',!on);nodeEls[k].classList.toggle('lab',on)}
+  tieEls.forEach(({e})=>e.classList.add('off'));if(bi!=null){const b=document.querySelector(`.band[data-b="${bi}"]`);b&&b.classList.add('hi')}
+  slip.innerHTML=`<div style="grid-column:1/-1"><h4>${title}<small>${L.length}명</small></h4><p>${sub}</p></div><div class="names">`+L.map(p=>`<button data-id="${p.id}">${p.name}</button>`).join('')+'</div>';
+  slip.querySelectorAll('button').forEach(b=>b.onclick=()=>pick(b.dataset.id));sfx('flip')}
+const RKD={1:'뜻이 곧 검이 된다',2:'초식의 틀이 사라진다',3:'검강이 맺힌다',4:'검기를 뿜는다',5:'검풍이 인다',6:'내공을 초식에 싣는다',7:'초식과 근골뿐',8:'무공이 없거나, 아직 값을 매기지 못한 사람들'};
+for(let b=1;b<=8;b++){const n=PP.filter(p=>bandOf(p)===b).length,btn=document.createElement('button');btn.type='button';btn.innerHTML=`<b>${BANDS[b][1]}</b>${BANDS[b][0]} ${n}`;btn.setAttribute('aria-pressed',false);
+  btn.onclick=()=>{group(p=>bandOf(p)===b,BANDS[b][0],RKD[b],b);btn.setAttribute('aria-pressed',true)};$('#rkchips').append(btn)}
+D.groups.forEach(g=>{const btn=document.createElement('button');btn.type='button';btn.innerHTML=`<i style="background:${g.col}"></i>${g.name}`;btn.setAttribute('aria-pressed',false);
+  btn.onclick=()=>{group(p=>p.g===g.id,g.name,g.id==='peak'?'세력을 가리지 않고 판 한가운데를 두른 벽들.':'테에서 이 빛깔 띠가 놓인 자리.');btn.setAttribute('aria-pressed',true)};$('#gchips').append(btn)});
+$('#callDang').onclick=()=>{const pan=$('#pan');pan.classList.add('on');setTimeout(()=>pan.classList.add('done'),2600);sfx('flip');setTimeout(()=>pan.scrollIntoView({behavior:'smooth',block:'start'}),60)};
+
+/* ───────── 낡은 지도 ───────── */
+const map=$('#map');
+map.innerHTML=`<defs>
+<linearGradient id="mp" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e9dcbb"/><stop offset=".5" stop-color="#efe3c6"/><stop offset="1" stop-color="#d8c69b"/></linearGradient>
+<radialGradient id="vig" cx="50%" cy="50%" r="70%"><stop offset=".55" stop-color="#5a3d1c" stop-opacity="0"/><stop offset="1" stop-color="#3a2410" stop-opacity=".6"/></radialGradient>
+<radialGradient id="fogg" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#17120d" stop-opacity=".97"/><stop offset=".55" stop-color="#1c1611" stop-opacity=".9"/><stop offset="1" stop-color="#1c1611" stop-opacity="0"/></radialGradient>
+<filter id="mrough" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency=".05" numOctaves="2" seed="11"/><feDisplacementMap in="SourceGraphic" scale="3.2"/></filter>
+<filter id="mgrain"><feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="3" seed="3"/><feColorMatrix values="0 0 0 0 .32  0 0 0 0 .22  0 0 0 0 .1  0 0 0 .55 -.2"/></filter>
+<filter id="stain"><feTurbulence type="fractalNoise" baseFrequency=".012" numOctaves="3" seed="21"/><feColorMatrix values="0 0 0 0 .45  0 0 0 0 .3  0 0 0 0 .12  0 0 0 .9 -.42"/></filter>
+<filter id="fogblur" x="-30%" y="-30%" width="160%" height="160%"><feTurbulence type="fractalNoise" baseFrequency=".03" numOctaves="2" seed="5"/><feDisplacementMap in="SourceGraphic" scale="26"/></filter>
+<pattern id="wave" width="26" height="12" patternUnits="userSpaceOnUse"><path d="M0 8q6.5-7 13 0t13 0" fill="none" stroke="#3b5a6b" stroke-width="1" opacity=".55"/></pattern>
+<pattern id="ice" width="34" height="30" patternUnits="userSpaceOnUse"><path d="M2 6l12 5 9-7M14 11l-3 12 14 4M25 27l7-9" fill="none" stroke="#5d7d8e" stroke-width=".9" opacity=".5"/></pattern>
+<clipPath id="sheet"><path id="sheetp" d=""/></clipPath>
+</defs>
+<path id="sheetbg" fill="url(#mp)"/>
+<g clip-path="url(#sheet)">
+ <rect width="600" height="900" filter="url(#stain)" opacity=".55"/><rect width="600" height="900" filter="url(#mgrain)" opacity=".8"/>
+ <g id="water"></g>
+ <g id="inkg" filter="url(#mrough)" fill="none" stroke="#211c17" stroke-linecap="round" stroke-linejoin="round"></g>
+ <g id="routes"></g><g id="home"></g><g id="places"></g>
+ <rect width="600" height="900" fill="url(#vig)" pointer-events="none"/>
+ <g id="deco" pointer-events="none"></g>
+</g>
+<path id="sheetedge" fill="none" stroke="#3a2a17" stroke-width="2.5" opacity=".7"/>`;
+// 종이 가장자리: 서쪽 아래 귀퉁이가 찢겨 나갔다
+(()=>{let d='M10 14';const P2=[];for(let x=10;x<=590;x+=20)P2.push([x,12+jit(4)]);for(let y=14;y<=886;y+=20)P2.push([590+jit(4),y]);for(let x=590;x>=150;x-=20)P2.push([x,888+jit(4)]);
+ // 찢긴 자리
+ [[150,888],[132,860],[140,838],[112,822],[118,796],[86,782],[92,756],[60,742],[66,716],[36,704],[40,680],[12,668]].forEach(([x,y])=>P2.push([x+jit(3),y+jit(3)]));
+ for(let y=660;y>=14;y-=20)P2.push([10+jit(4),y]);d='M'+P2.map(p=>p.map(v=>v.toFixed(1)).join(' ')).join('L')+'Z';
+ $('#sheetp').setAttribute('d',d);$('#sheetbg').setAttribute('d',d);$('#sheetedge').setAttribute('d',d)})();
+const ink=$('#inkg'),water=$('#water');
+// 물: 동쪽 바다, 북쪽 언 바다
+S('path',{d:'M600 300C560 330 548 380 566 430C588 490 540 520 548 570C556 620 520 640 540 700C556 750 520 800 560 900L600 900Z',fill:'url(#wave)'},water);
+S('path',{d:'M600 300C560 330 548 380 566 430C588 490 540 520 548 570C556 620 520 640 540 700C556 750 520 800 560 900','stroke-width':2.4},ink);
+S('path',{d:'M0 150C80 128 150 160 230 140C300 122 360 150 430 132C500 114 560 140 600 128L600 0L0 0Z',fill:'url(#ice)'},water);
+S('path',{d:'M0 150C80 128 150 160 230 140C300 122 360 150 430 132C500 114 560 140 600 128','stroke-width':2,'stroke-dasharray':'14 5 3 5'},ink);
+// 강: 운하(하양성에서 북으로), 큰 강(서에서 동으로)
+const river=(d,w)=>{S('path',{d,stroke:'#3b5a6b','stroke-width':w+3,opacity:.25,fill:'none','stroke-linecap':'round'},water);S('path',{d,'stroke-width':1.3,opacity:.75,stroke:'#2d4857'},ink)};
+river('M40 600C110 590 150 640 220 626C262 618 280 652 312 650C380 646 420 600 470 612C510 620 530 600 548 590',5);
+river('M312 650C330 620 352 600 362 568C372 536 366 500 380 470C392 444 384 410 392 380',3.5);
+river('M150 420C190 440 220 480 262 500C300 516 340 522 368 520',2.5);
+river('M250 900C262 850 240 800 262 760C280 726 300 690 312 650',3);
+// 산: 붓으로 툭툭 친 봉우리
+function peak(x,y,s,o=1){const h=s*(1.25+rnd()*.5),l=s*(.8+rnd()*.3),r=s*(.8+rnd()*.3);
+  S('path',{d:`M${x-l} ${y}Q${x-l*.4} ${y-h*.55} ${x} ${y-h}Q${x+r*.35} ${y-h*.5} ${x+r} ${y}`,'stroke-width':1.2+s*.035,opacity:o},ink);
+  S('path',{d:`M${x} ${y-h}Q${x+r*.1} ${y-h*.45} ${x+r*.3} ${y-h*.1}M${x+r*.2} ${y-h*.62}L${x+r*.55} ${y-h*.2}`,'stroke-width':.8,opacity:.6*o},ink)}
+function range(x1,y1,x2,y2,n,s,w=10){for(let i=0;i<n;i++){const t=i/(n-1||1);peak(x1+(x2-x1)*t+jit(w),y1+(y2-y1)*t+jit(w),s*(.7+rnd()*.6))}}
+range(20,470,120,560,9,17,14);range(10,560,95,650,10,19,14);range(24,520,70,600,6,22,10); // 십만대산
+range(108,412,170,440,5,24,8);peak(138,436,34);                                          // 화산
+range(60,262,560,238,22,15,9);range(90,286,520,272,14,11,8);                              // 안문관의 산줄기
+range(196,536,246,548,4,13,6);                                                           // 숭산
+range(352,618,392,604,4,12,5);                                                           // 청운산
+range(150,786,250,800,6,14,10);range(60,810,130,836,5,15,9);                              // 남쪽 산
+range(420,700,500,760,5,11,12);range(440,360,520,420,5,12,14);range(170,330,260,356,5,10,10);
+// 안문관 성벽
+S('path',{d:'M232 262l14-3 0-7 10 0 0 7 16-2 0-7 10 0 0 7 16-1 0-7 10 0 0 7 16 1 0-7 10 0 0 8 14 2','stroke-width':1.6},ink);
+// 설원의 점, 숲의 점
+for(let i=0;i<70;i++)S('circle',{cx:40+rnd()*520,cy:160+rnd()*70,r:.8+rnd()*.9,fill:'#211c17',stroke:'none',opacity:.35},ink);
+for(let i=0;i<46;i++){const x=180+rnd()*300,y=690+rnd()*170;S('path',{d:`M${x} ${y}q3-7 6 0`,'stroke-width':.9,opacity:.45},ink)}
+// 길 없는 곳에 적힌 작은 글씨
+const deco=$('#deco');
+const vt=(x,y,s,txt,fill,fs)=>{const t=S('text',{x,y,'font-family':'Yuji Boku,serif','font-size':fs||15,fill:fill||'#3a2a17',opacity:.6,'writing-mode':'vertical-rl','letter-spacing':s},deco);t.textContent=txt;return t};
+S('rect',{x:30,y:34,width:34,height:138,fill:'#b43a2b',opacity:.92},deco);vt(47,44,6,'江湖輿圖','#efe5cf',22).setAttribute('opacity',1);
+vt(576,640,10,'東海');vt(300,36,12,'北海','#3d5868');
+// 방위 표
+(()=>{const g=S('g',{transform:'translate(520 820)',opacity:.75},deco);S('circle',{r:30,fill:'none',stroke:'#3a2a17','stroke-width':1},g);S('circle',{r:22,fill:'none',stroke:'#3a2a17','stroke-width':.6,'stroke-dasharray':'2 4'},g);
+ S('path',{d:'M0-40L6 0 0 40-6 0Z',fill:'#b43a2b'},g);S('path',{d:'M-34 0L0-5 34 0 0 5Z',fill:'#3a2a17',opacity:.7},g);const t=S('text',{y:-45,'text-anchor':'middle','font-family':'Yuji Boku,serif','font-size':17,fill:'#3a2a17'},g);t.textContent='北'})();
+// 하양성(처음부터 보인다)
+const HOME=[312,650],home=$('#home');
+S('path',{d:`M${HOME[0]-13} ${HOME[1]-9}h26v18h-26zM${HOME[0]-13} ${HOME[1]-9}l4-6h18l4 6`,fill:'#efe3c6',stroke:'#211c17','stroke-width':1.8},home);
+S('circle',{cx:HOME[0],cy:HOME[1],r:4.5,fill:'#b43a2b'},home);
+const ht=S('text',{x:HOME[0]-20,y:HOME[1]+34,class:'nm',style:'font:400 32px "Nanum Brush Script",cursive;fill:#7b2f22;paint-order:stroke;stroke:rgba(239,229,207,.9);stroke-width:5px'},home);ht.textContent='하양성';
+const ct=S('text',{x:400,y:602,style:'font:400 21px "Nanum Brush Script",cursive;fill:#211c17;paint-order:stroke;stroke:rgba(239,229,207,.9);stroke-width:4px'},home);ct.textContent='청운산';
+const ut=S('text',{x:286,y:716,style:'font:500 11px "Noto Sans KR",sans-serif;fill:#6b3a2c;paint-order:stroke;stroke:rgba(239,229,207,.9);stroke-width:3px'},home);ut.textContent='운하촌 · 대회가 열리는 곳';
+// 먹에 가린 아홉 곳
+const PL=[
+ {id:'bukjin',n:'북진 나루',d:'강을 따라 사흘',x:368,y:556,f:46,lx:-14,ly:4,an:'end',t:'북으로 가는 뱃길이 끝나는 곳. 늙은 사공들이 무언가를 기억한다.'},
+ {id:'cheonjung',n:'천중성 · 본맹',d:'북으로 닷새',x:338,y:462,f:58,lx:16,ly:-4,t:'큰 강을 건너면 나오는 중원의 한가운데. 무림맹의 본맹과 장로원이 있다.'},
+ {id:'sung',n:'숭산 · 소림',d:'천중성에서 하루',x:222,y:520,f:50,lx:-18,ly:-26,an:'end',t:'문을 닫는 것이 버릇인 절. 방장은 떠돌고, 절의 일은 사제들이 본다.'},
+ {id:'haedang',n:'해당포',d:'동쪽으로 엿새',x:500,y:612,f:52,lx:-16,ly:38,an:'end',t:'소금 굽는 작은 포구.'},
+ {id:'hwasan',n:'화산',d:'서북으로 열흘',x:140,y:400,f:70,lx:22,ly:-34,t:'매화가 사철 피는 깎아지른 산. 아랫마을은 스무 해 전에 불탔다가 다시 재건됐다.'},
+ {id:'south',n:'남궁 · 무당 · 당가',d:'저마다 열흘에서 한 달',x:300,y:812,f:92,lx:0,ly:44,an:'middle',t:'남궁세가, 무당산, 사천당가. 이름과 사람으로만 닿는다. 가면 그 집안의 일이 열린다.'},
+ {id:'anmun',n:'안문관과 설원',d:'북으로 스무 날',x:300,y:252,f:100,lx:0,ly:-34,an:'middle',t:'중원의 끝 관문. 그 밖은 길잡이 없이는 길을 잃는 눈벌판.'},
+ {id:'bukhae',n:'북해빙궁',d:'북으로 한 달',x:330,y:84,f:120,lx:22,ly:6,t:'얼어붙은 바다 위 섬에 선 얼음 궁.'},
+ {id:'cheonma',n:'십만대산 · 천마궁',d:'서쪽으로 두 달',x:64,y:560,f:118,lx:-40,ly:68,t:'천마신교의 본산. 살아 돌아온 중원 사람이 드물다. 지도는 이 산줄기에서 찢겨 있다.'}];
+const HAN=['零','一','二','三','四','五','六','七','八','九'];let opened=0;
+[...PL].sort((a,b)=>b.f-a.f).forEach(p=>{
+  const mx=(HOME[0]+p.x)/2,my=(HOME[1]+p.y)/2,dx=p.x-HOME[0],dy=p.y-HOME[1],bend=.14;
+  p.route=S('path',{class:'route',d:`M${HOME[0]} ${HOME[1]}Q${mx-dy*bend} ${my+dx*bend} ${p.x} ${p.y}`},$('#routes'));
+  const g=S('g',{class:'pl','data-id':p.id,tabindex:0,role:'button','aria-label':'먹에 가린 곳'},$('#places'));
+  const lab=S('g',{class:'lab'},g);
+  if(p.id==='bukhae')S('path',{d:`M${p.x-12} ${p.y+4}l4-18 5 10 4-16 5 14 5-9 3 19z`,fill:'#dfeaf0',stroke:'#211c17','stroke-width':1.4},lab);
+  else if(p.id==='cheonma')S('path',{d:`M${p.x-11} ${p.y+6}v-14l11-9 11 9v14zM${p.x-16} ${p.y-8}l16-12 16 12`,fill:'#2a1512',stroke:'#211c17','stroke-width':1.4},lab);
+  S('circle',{cx:p.x,cy:p.y,r:6.5,fill:'#efe3c6',stroke:'#211c17','stroke-width':2.2,class:'dot'},lab);S('circle',{cx:p.x,cy:p.y,r:2.4,fill:'#211c17'},lab);
+  const an=p.an||'start',t=S('text',{x:p.x+p.lx,y:p.y+p.ly,class:'nm','text-anchor':an},lab);t.textContent=p.n;
+  const t2=S('text',{x:p.x+p.lx,y:p.y+p.ly+17,class:'dy','text-anchor':an},lab);t2.textContent=p.d;
+  const fog=S('g',{class:'fog',filter:'url(#fogblur)'},g);
+  for(let i=0;i<4;i++)S('ellipse',{cx:p.x+jit(p.f*.35),cy:p.y+jit(p.f*.3),rx:p.f*(.75+rnd()*.4),ry:p.f*(.6+rnd()*.35),fill:'url(#fogg)'},fog);
+  const s=S('g',{class:'sl'},g);S('rect',{x:p.x-15,y:p.y-15,width:30,height:30,fill:'#b43a2b',rx:2,transform:`rotate(${jit(8).toFixed(1)} ${p.x} ${p.y})`},s);
+  const st=S('text',{x:p.x,y:p.y+8,'text-anchor':'middle','font-family':'Yuji Boku,serif','font-size':21,fill:'#efe5cf'},s);st.textContent='封';
+  S('circle',{cx:p.x,cy:p.y,r:34,fill:'transparent'},g);
+  const open=()=>{document.querySelectorAll('.pl').forEach(x=>x.classList.remove('cur'));g.classList.add('cur');
+    if(!g.classList.contains('open')){g.classList.add('open');p.route.classList.add('on');opened++;$('#cnt').textContent=HAN[opened];sfx('stamp');g.setAttribute('aria-label',p.n);if(opened===PL.length)$('#torn').classList.add('on')}else sfx('flip');
+    $('#mapslip').innerHTML=`<small>${p.d}</small><b>${p.n}</b><p>${p.t}</p>`};
+  g.addEventListener('click',open);g.addEventListener('keydown',e=>{if(e.key==='Enter')open()})});
+$('#unfold').onclick=()=>{$('#mapbox').classList.add('on');sfx('flip');setTimeout(()=>$('#mapbox').scrollIntoView({behavior:'smooth',block:'start'}),80)};
+
+})();
+
 function enter(id){
   IDS.forEach(x=>{const el=$('#'+x);el.classList.toggle('on',x===id);el.classList.remove('push')});
   links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+id));
